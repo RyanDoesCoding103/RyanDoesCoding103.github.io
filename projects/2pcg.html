@@ -130,6 +130,38 @@
             <p class="section-subtitle">Click any image to enlarge</p>
           </div>
 
+          <p class="gallery-group-label">From Sketch to Extension</p>
+          <div class="card sketch-compare">
+            <button type="button" class="sketch-panel"
+              data-lightbox-src="../assets/images/2pcg-sketch.jpg"
+              data-lightbox-alt="Original hand-drawn UI sketch for 2 Player Classic Games"
+              data-lightbox-caption="Original Week 0 hand-drawn sketch — defining the top bar icons (theme toggle, settings gear, rules bubble) and the 2x2 game grid.">
+              <div class="gallery-frame">
+                <img src="../assets/images/2pcg-sketch.jpg" alt="Original hand-drawn UI sketch for 2 Player Classic Games">
+              </div>
+              <figcaption>
+                <strong>Week 0 Hand-Drawn Sketch</strong>
+                <span>Initial wireframe before writing any code.</span>
+              </figcaption>
+            </button>
+
+            <span class="sketch-arrow" aria-hidden="true">&rarr;</span>
+
+            <button type="button" class="sketch-panel"
+              data-lightbox-src="../assets/images/2pcg-home-light.png"
+              data-lightbox-alt="Finished 2PCG extension popup UI in light mode"
+              data-lightbox-caption="Final Extension Popup (400x560) — kept the exact sketch layout while adopting a clean retro-arcade style with light and dark modes.">
+              <div class="gallery-frame">
+                <img class="theme-img-light" src="../assets/images/2pcg-home-light.png" alt="Finished 2PCG extension popup UI in light mode">
+                <img class="theme-img-dark" src="../assets/images/2pcg-home-dark.png" alt="Finished 2PCG extension popup UI in dark mode">
+              </div>
+              <figcaption>
+                <strong>Working Chrome Extension</strong>
+                <span>Same layout, built with crisp inline SVGs &amp; themes.</span>
+              </figcaption>
+            </button>
+          </div>
+
           <p class="gallery-group-label">Interface &amp; Settings</p>
           <div class="gallery-grid">
             <button type="button" class="card gallery-item"
@@ -348,13 +380,60 @@
 
             <div class="card decision-card">
               <span class="decision-num">DECISION 04</span>
-              <h3>Modular <code>mount() / destroy()</code> Lifecycle</h3>
+              <h3>Extension Popup &amp; Visual Direction</h3>
               <p>
-                Each game exposes the same lightweight interface to <code>js/app.js</code>, mounting into a shared stage and cleaning up timers, listeners, and animation loops when switching games.
+                Chose a compact <strong>400&times;560px toolbar popup</strong> over a side panel or full tab, mapped the sketch's top-left split icon to Light/Dark mode and top-right bubble to Rules, and picked a <strong>clean retro-arcade look</strong> instead of neon or raw sketch styling.
               </p>
               <p class="decision-why">
-                <strong>Why:</strong> Keeps all four games isolated and prevents lingering keyboard handlers or background loops from leaking between views.
+                <strong>Why:</strong> A toolbar popup feels instant to open for a quick round, and the modular <code>mount() / destroy()</code> game lifecycle keeps all four games isolated inside that compact frame.
               </p>
+              <div class="icon-preview-row">
+                <img src="../demos/2pcg/icons/icon128.png" alt="2PCG custom Chrome extension icon">
+                <span><strong>Icon decision:</strong> Replaced the original four-square icon with bold <strong>2PCG</strong> lettering while keeping the same color palette.</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="decisions-subhead">Game-by-Game Design Choices</h3>
+          <div class="decision-grid">
+            <div class="card decision-list-card">
+              <h4>Week 1 &middot; Tic-Tac-Toe</h4>
+              <ul>
+                <li><strong>Alternating first turn:</strong> Player and Kev1n swap who starts each round so Hard and Difficult stay fair.</li>
+                <li><strong>350ms thinking pause:</strong> Added a short delay before Kev1n moves so turns feel readable instead of snapping instantaneously.</li>
+                <li><strong>Distinct X &amp; O clicks:</strong> Both marks play a click sound, tuned differently (&ldquo;tick&rdquo; vs &ldquo;tock&rdquo;) to give each move its own feel.</li>
+                <li><strong>Chaos Mode rules:</strong> Triggers once per round on any rotation, flip, or X/O swap of the secret pattern; scrambles 3&ndash;6 pieces and <em>allows instant wins</em> if three line up.</li>
+              </ul>
+            </div>
+
+            <div class="card decision-list-card">
+              <h4>Week 2 &middot; Rock Paper Scissors</h4>
+              <ul>
+                <li><strong>Pass &amp; Confirm:</strong> Selected this button-friendly flow so two players sharing one screen can lock in picks without peeking before the 3&ndash;2&ndash;1 countdown.</li>
+                <li><strong>Mario Kart&ndash;inspired countdown:</strong> Synthesized steady countdown beeps followed by a bright &ldquo;GO!&rdquo; reveal chime.</li>
+                <li><strong>Continuous rounds:</strong> Play endlessly with live score tracking instead of fixed best-of matches.</li>
+                <li><strong>Fair over unfair AI:</strong> Chose <em>Fair Mind-Reader</em> (Option A) instead of a Boss Mode that peeks at your locked-in throw.</li>
+              </ul>
+            </div>
+
+            <div class="card decision-list-card">
+              <h4>Week 3 &middot; Snake</h4>
+              <ul>
+                <li><strong>Pre-game 3-mode picker:</strong> Shows <code>Solo</code>, <code>vs Kev1n</code>, and <code>2P Local</code> before starting—and only reveals Kev1n&rsquo;s difficulty buttons when you choose <code>vs Kev1n</code>.</li>
+                <li><strong>Wrap borders &amp; 2 apples always:</strong> Going off one edge wraps to the opposite side, keeping pacing fast with two apples on the board at all times.</li>
+                <li><strong>Dead snakes stay as hazards:</strong> In 2-snake modes, the survivor keeps playing while fallen bodies remain solid; head-on collisions eliminate both snakes.</li>
+                <li><strong>Human-only Rainbow Star:</strong> 5% spawn chance per apple; Kev1n ignores it. Grants 35s full invincibility (with a 3s blink warning), and chopping a rival&rsquo;s tail both creates a hazard and subtracts those segments from their score.</li>
+              </ul>
+            </div>
+
+            <div class="card decision-list-card">
+              <h4>Week 4 &middot; Pong</h4>
+              <ul>
+                <li><strong>Continuous endless points:</strong> Rally scores keep counting until you manually hit Reset Score.</li>
+                <li><strong>Keyboard-only controls:</strong> Restricted to <code>W/S</code> and <code>Up/Down</code> arrows (no mouse control) so 1P and 2P feel consistent and arcade-crisp.</li>
+                <li><strong>Accelerating rallies:</strong> Ball speed climbs on every hit and resets to base speed only after a point is scored.</li>
+                <li><strong>Hyper-Rally easter egg:</strong> Aligning both paddles locks the ball into a straight horizontal volley that speeds up every bounce until one paddle moves.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -415,7 +494,7 @@
           <div class="egg-grid">
             <div class="card egg-card">
               <strong>Tic-Tac-Toe &middot; Chaos Mode</strong>
-              <span>A secret board pattern (checked across all rotations, flips, and X/O swaps) scrambles the remaining pieces mid-match.</span>
+              <span>Triggers once per round on any rotation, flip, or X/O swap of the secret pattern—plays glitch audio (&ldquo;THE BOARD LOST ITS MIND!&rdquo;), leaves 3&ndash;6 scrambled pieces, and allows instant wins.</span>
             </div>
             <div class="card egg-card">
               <strong>RPS &middot; Fair Mind-Reader</strong>
@@ -423,7 +502,7 @@
             </div>
             <div class="card egg-card">
               <strong>Snake &middot; Rainbow Star</strong>
-              <span>A rare 5% drop grants 35 seconds of invincibility—crossing another snake's body chops its tail into permanent solid hazards.</span>
+              <span>5% drop per apple eaten, human-only pickup. Grants 35s invincibility (with a 3s blink warning); slicing another snake leaves a hazard tail and deducts those segments from their score.</span>
             </div>
             <div class="card egg-card">
               <strong>Pong &middot; Hyper-Rally</strong>
